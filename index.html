@@ -26,10 +26,122 @@
       z-index: 2;
       width: min(100%, 420px);
       background: #ffffff;
-      padding: 2.4rem 1.75rem;
+      padding: 2.2rem 1.75rem 2.4rem;
       border-radius: 24px;
       box-shadow: 0 15px 35px rgba(219, 39, 119, 0.14);
       text-align: center;
+    }
+
+    .barra-musica {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+    }
+
+    #btnMusica {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: linear-gradient(135deg, #fff1f7 0%, #ffe4f1 100%);
+      color: #9d174d;
+      border: 1.5px solid #f9a8d4;
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem 0.55rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    #btnMusica:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.18);
+    }
+
+    #btnMusica:active {
+      transform: scale(0.97);
+    }
+
+    .disco {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .ecualizador {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .ecualizador span {
+      width: 3px;
+      height: 4px;
+      border-radius: 999px;
+      background: #db2777;
+      transition: height 0.2s ease;
+    }
+
+    .ecualizador span:nth-child(2) {
+      height: 8px;
+    }
+
+    .ecualizador span:nth-child(3) {
+      height: 5px;
+    }
+
+    #btnMusica.sonando {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      color: #ffffff;
+      border-color: #db2777;
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.28);
+    }
+
+    #btnMusica.sonando .disco {
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+      animation: girarDisco 3.2s linear infinite;
+    }
+
+    #btnMusica.sonando .ecualizador span {
+      background: #ffffff;
+      animation: pulsarBarra 0.75s ease-in-out infinite;
+    }
+
+    #btnMusica.sonando .ecualizador span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    #btnMusica.sonando .ecualizador span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes girarDisco {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulsarBarra {
+      0%, 100% {
+        height: 4px;
+      }
+      50% {
+        height: 12px;
+      }
     }
 
     .subtitulo-migajero {
@@ -130,8 +242,20 @@
 </head>
 <body>
   <main class="card">
-    <p class="subtitulo-migajero" id="subtitulo">VUELVE CONMIGOOOOO :(</p>
-    <h1 id="titulo">¿Quieres volver conmigo?</h1>
+    <div class="barra-musica">
+      <button id="btnMusica" type="button" aria-pressed="false">
+        <span class="disco" id="iconoMusica">♪</span>
+        <span id="textoMusica">Escuchar canción</span>
+        <span class="ecualizador" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+
+    <p class="subtitulo-migajero" id="subtitulo"> te extraño :(</p>
+    <h1 id="titulo">Te invito a volver a hablarme</h1>
     <div class="botones">
       <button id="btnSi" type="button">Sí</button>
       <button id="btnNo" type="button">No</button>
@@ -141,11 +265,14 @@
     <p id="mensaje"></p>
   </main>
 
-  <audio id="musica" src="cancion.mp3" autoplay loop preload="auto"></audio>
+  <audio id="musica" src="cancion.mp3" loop preload="auto"></audio>
 
   <script>
     const btnSi = document.getElementById("btnSi");
     const btnNo = document.getElementById("btnNo");
+    const btnMusica = document.getElementById("btnMusica");
+    const iconoMusica = document.getElementById("iconoMusica");
+    const textoMusica = document.getElementById("textoMusica");
     const musica = document.getElementById("musica");
     const subtitulo = document.getElementById("subtitulo");
     const titulo = document.getElementById("titulo");
@@ -155,7 +282,7 @@
 
     const etapasMigajeras = [
       {
-        botonNo: "¿Segura? Yo todavía te amo",
+        botonNo: "¿Segura? Yo todavía te amoooo",
         nota: "Aquí sigo, firme como siempre...",
         porcentaje: "25%"
       },
@@ -165,7 +292,7 @@
         porcentaje: "45%"
       },
       {
-        botonNo: "Ese botón no sirve",
+        botonNo: "Ese botón rojo ya no sirve",
         nota: "Hasta el código sabe que deberías darle al verde.",
         porcentaje: "65%"
       },
@@ -189,12 +316,33 @@
     let intentos = 0;
     let modoAceptarEnNo = false;
 
-    function reproducirMusica() {
-      musica.play().catch(() => {});
+    function actualizarEstadoMusica(reproduciendo) {
+      btnMusica.classList.toggle("sonando", reproduciendo);
+      btnMusica.setAttribute("aria-pressed", reproduciendo ? "true" : "false");
+      iconoMusica.textContent = reproduciendo ? "♫" : "♪";
+      textoMusica.textContent = reproduciendo ? "Pausar canción" : "Escuchar canción";
     }
 
-    window.addEventListener("DOMContentLoaded", reproducirMusica);
-    document.addEventListener("pointerdown", reproducirMusica, { once: true });
+    btnMusica.addEventListener("click", () => {
+      if (musica.paused) {
+        musica.play().then(() => {
+          actualizarEstadoMusica(true);
+        }).catch(() => {
+          btnMusica.classList.remove("sonando");
+          iconoMusica.textContent = "!";
+          textoMusica.textContent = "Revisa el archivo MP3";
+        });
+      } else {
+        musica.pause();
+        actualizarEstadoMusica(false);
+      }
+    });
+
+    musica.addEventListener("ended", () => {
+      if (!musica.loop) {
+        actualizarEstadoMusica(false);
+      }
+    });
 
     function lanzarEmojis() {
       const emojis = ["❤️", "🥺", "🎉", "✨", "🫶"];
